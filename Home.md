@@ -1,4 +1,4 @@
-== Welcome to the pot wiki!
+## Welcome to the pot wiki!
 
 pot is a container framework for FreeBSD. It's based on all technologies FreeBSD can provide.
 
