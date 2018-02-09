@@ -1,5 +1,5 @@
 # poudriere + pot
-Install and initialize pot:
+Install and initialize pot (currently you need to clone the git repo, because of a needed features still missing in the 0.3.1 tag)
 ```bash
 # install pot
 pkg install pot
