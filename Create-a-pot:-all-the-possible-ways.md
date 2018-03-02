@@ -11,11 +11,11 @@ Every pot is built using at least 3 dataset:
 A pot can have his own datasets or it can reuse datasets provided by other pots.
 
 Moreover, a dataset can be reused in two ways:
-* "borrow": read-only mount the dataset provided by another pot
-* "clone": clone the dataset provided by another pot
+* "borrow": read-only mount the dataset provided by another pot (reuse "as-it-is")
+* "clone": clone the dataset provided by another pot (reuse as a template)
 
 ## Create a base
-What is a base? A Base is a vanilla FreeBSD image, that has a format suitable to be reused by pot.
+What is a base? A Base is a vanilla FreeBSD image, that has a format suitable to be used by pots.
 In other words, a base is a special "root" pot.
 
 The precondition is to have one base available, so create one
@@ -45,7 +45,7 @@ The pot pot-case1, then, owns only two datasets (package and customization), whi
 
 ## Create a pot : case #2
 ```base
-# pot create -p pot-case2 -b 11.1 -P pot-case1 -S 
+# pot create -p pot-case2 -P pot-case1
 ```
 This command creates a new pot, called `pot-case2`. It borrows the base dataset from the base 11.1; it clones the other two datasets, package and customization, from the pot `pot-case1`
 
@@ -59,7 +59,7 @@ This command creates a new pot, called `pot-case2`. It borrows the base dataset 
 ```base
 # pot create -p pot-case3 -P pot-case1 -l 2
 ```
-This command creates a new pot, called `pot-case3`. It borrows the base dataset from the base 11.1; it borrows the package dataset from pot-case1; it clone the other dataset, customization, from the pot `pot-case1`
+This command creates a new pot, called `pot-case3`. It borrows the base dataset from the base 11.1; it borrows the package dataset from pot-case1; it clones the other dataset, customization, from the pot `pot-case1`
 
 The pot `pot-case3` is a 
 ## Create a pot : case #4
