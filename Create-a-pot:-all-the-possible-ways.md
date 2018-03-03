@@ -2,7 +2,7 @@
 
 This page's goal is to explain how the pot creation process works.
 
-## ZFS dataset of a pot
+### ZFS dataset of a pot
 Every pot is built using at least 3 dataset:
 * base
 * packages
@@ -14,7 +14,7 @@ Moreover, a dataset can be reused in two ways:
 * "borrow": read-only mount the dataset provided by another pot (reuse "as-it-is")
 * "clone": clone the dataset provided by another pot (reuse as a template)
 
-## Create a base
+### Create a base
 What is a base? A Base is a vanilla FreeBSD image, that has a format suitable to be used by pots.
 In other words, a base is a special "root" pot.
 
@@ -35,7 +35,7 @@ This command creates also a special pot, called `base-11_1`, that can be used to
 ```bash
 # pot create -p pot-case1 -b 11.1
 ```
-This command creates a new pot, called `pot-case1`. It borrows the base dataset and it clones the other two datasets, package and customization.
+This command creates a new pot, called `pot-case1`. It borrows the base dataset and it clones the other two datasets, package and customization from the base 11.1.
 ```bash
 # pot create -p pot-case1 -b 11.1 -l 1
 ```
@@ -51,7 +51,7 @@ This command creates a new pot, called `pot-case2`. It borrows the base dataset 
 
 **NOTE**: in order to use `pot-case1` as reference, `pot-case1` has to be a level 1 (like `pot-case2`)
 
-**NOTE**: the option `-b 11.1` can be omitted, it can be deduced by the pot pot-case1
+**NOTE**: the option `-b 11.1` can be omitted, it can be deduced by the pot `pot-case1`
 
 **NOTE**: this pot is still level 1, because the number of dataset borrowed is still 1
 
@@ -59,13 +59,14 @@ This command creates a new pot, called `pot-case2`. It borrows the base dataset 
 ```base
 # pot create -p pot-case3 -P pot-case1 -l 2
 ```
-This command creates a new pot, called `pot-case3`. It borrows the base dataset from the base 11.1; it borrows the package dataset from `pot-case1`; it clones the dataset 'customization' from the pot `pot-case1`
+This command creates a new pot, called `pot-case3`. It borrows the base dataset from the base 11.1, like `pot-case1`; it borrows the package dataset from `pot-case1`; it clones the dataset 'customization' from the pot `pot-case1`
 
 **NOTE** In order to work in this way, `pot-case1` has to be a level 1 pot
 
-The pot `pot-case3` is a 
 ## Create a pot : case #4
 ```base
 # pot create -p pot-case4 -P pot-case3 -l 2
 ```
 This command creates a new level 2 pot, called `pot-case4`. It borrows the base dataset from the base 11.1; it borrow the package dataset from `pot-case1` (like pot-case3 does); it clones the dataset 'customization' from the pot `pot-case3`
+
+**NOTE** This command is syntactically the same as the case #3, but it uses a level 2 pot as reference/parent
